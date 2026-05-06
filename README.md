@@ -1,104 +1,104 @@
-# Joc Rock Paper Scissors
+# Rock Paper Scissors Game
 
-Acest proiect este o aplicație simplă realizată cu React, TypeScript și Vite, în care utilizatorul joacă Rock Paper Scissors împotriva calculatorului.
+This project is a simple Rock Paper Scissors game built with React, TypeScript, and Vite.
 
-Jucătorul alege una dintre cele trei opțiuni:
+The player can choose one of the following options:
 - Rock
 - Paper
 - Scissors
 
-Calculatorul alege o opțiune random, iar apoi aplicația afișează:
-- alegerea jucătorului
-- alegerea calculatorului
-- rezultatul final al rundei
+The computer chooses a random option, and the app displays:
+- the player's choice
+- the computer's choice
+- the final result of the round
 
-## Tehnologii folosite
+## Technologies Used
 
 - React
 - TypeScript
 - Vite
 - React Icons
 
-## Cum clonezi repository-ul
+## How to Clone the Repository
 
-Deschide un terminal și rulează:
+Open a terminal and run:
 
 ```bash
 git clone https://github.com/UEmanuelTudor/Homework-Rock-Paper-Scissors-React-Emanuel.git
 ```
 
-După aceea, intră în folderul proiectului:
+Then enter the project folder:
 
 ```bash
 cd Homework-Rock-Paper-Scissors-React-Emanuel
 ```
 
-## Cum instalezi proiectul
+## How to Install the Project
 
-Instalează toate dependențele cu:
+Install all dependencies with:
 
 ```bash
 npm install
 ```
 
-## Cum rulezi proiectul
+## How to Run the Project
 
-Pornește serverul de development:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Apoi deschide în browser linkul afișat în terminal, de obicei:
+Then open the local link shown in the terminal, usually:
 
 ```bash
 http://localhost:5173
 ```
 
-## Cum se joacă
+## How to Play
 
-1. Deschide aplicația în browser.
-2. Apasă pe unul dintre butoane: Rock, Paper sau Scissors.
-3. Calculatorul va alege automat o opțiune random.
-4. Pe ecran vor fi afișate alegerea ta, alegerea calculatorului și mesajul rezultatului.
-5. Panoul de rezultat își schimbă culoarea în funcție de rezultat:
-- verde pentru victorie
-- roșu pentru înfrângere
-- galben pentru egalitate
+1. Open the app in your browser.
+2. Click one of the three buttons: Rock, Paper, or Scissors.
+3. The computer will automatically choose a random option.
+4. The app will display your choice, the computer's choice, and the result message.
+5. The result panel changes color depending on the outcome:
+- green for a win
+- red for a loss
+- yellow for a draw
 
-## Scripturi disponibile
+## Available Scripts
 
-Pornește aplicația în development:
+Run the development server:
 
 ```bash
 npm run dev
 ```
 
-Creează build-ul de producție:
+Create a production build:
 
 ```bash
 npm run build
 ```
 
-Rulează verificarea ESLint:
+Run ESLint:
 
 ```bash
 npm run lint
 ```
 
-Previzualizează build-ul de producție:
+Preview the production build:
 
 ```bash
 npm run preview
 ```
 
-## Scopul proiectului
+## Project Goal
 
-Acest proiect a fost realizat ca temă pentru a exersa:
+This project was created as a homework assignment to practice:
 
-- componente React
-- afișare cu JSX
+- React components
+- JSX rendering
 - `useState`
 - event handling
 - conditional rendering
-- logică de joc de bază
+- basic game logic
