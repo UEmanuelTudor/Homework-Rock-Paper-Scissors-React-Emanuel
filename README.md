@@ -1,75 +1,104 @@
-# React + TypeScript + Vite
+# Joc Rock Paper Scissors
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Acest proiect este o aplicație simplă realizată cu React, TypeScript și Vite, în care utilizatorul joacă Rock Paper Scissors împotriva calculatorului.
 
-Currently, two official plugins are available:
+Jucătorul alege una dintre cele trei opțiuni:
+- Rock
+- Paper
+- Scissors
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Calculatorul alege o opțiune random, iar apoi aplicația afișează:
+- alegerea jucătorului
+- alegerea calculatorului
+- rezultatul final al rundei
 
-## React Compiler
+## Tehnologii folosite
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React
+- TypeScript
+- Vite
+- React Icons
 
-Note: This will impact Vite dev & build performances.
+## Cum clonezi repository-ul
 
-## Expanding the ESLint configuration
+Deschide un terminal și rulează:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/UEmanuelTudor/Homework-Rock-Paper-Scissors-React-Emanuel.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+După aceea, intră în folderul proiectului:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd Homework-Rock-Paper-Scissors-React-Emanuel
 ```
+
+## Cum instalezi proiectul
+
+Instalează toate dependențele cu:
+
+```bash
+npm install
+```
+
+## Cum rulezi proiectul
+
+Pornește serverul de development:
+
+```bash
+npm run dev
+```
+
+Apoi deschide în browser linkul afișat în terminal, de obicei:
+
+```bash
+http://localhost:5173
+```
+
+## Cum se joacă
+
+1. Deschide aplicația în browser.
+2. Apasă pe unul dintre butoane: Rock, Paper sau Scissors.
+3. Calculatorul va alege automat o opțiune random.
+4. Pe ecran vor fi afișate alegerea ta, alegerea calculatorului și mesajul rezultatului.
+5. Panoul de rezultat își schimbă culoarea în funcție de rezultat:
+- verde pentru victorie
+- roșu pentru înfrângere
+- galben pentru egalitate
+
+## Scripturi disponibile
+
+Pornește aplicația în development:
+
+```bash
+npm run dev
+```
+
+Creează build-ul de producție:
+
+```bash
+npm run build
+```
+
+Rulează verificarea ESLint:
+
+```bash
+npm run lint
+```
+
+Previzualizează build-ul de producție:
+
+```bash
+npm run preview
+```
+
+## Scopul proiectului
+
+Acest proiect a fost realizat ca temă pentru a exersa:
+
+- componente React
+- afișare cu JSX
+- `useState`
+- event handling
+- conditional rendering
+- logică de joc de bază

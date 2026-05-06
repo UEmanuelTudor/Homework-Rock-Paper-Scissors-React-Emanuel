@@ -1,120 +1,115 @@
+/* Importing necesary libraries and components */
+import { FaHandPaper, FaHandRock, FaHandScissors } from 'react-icons/fa'
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  /* Options array with name, label and icon for each option */
+  const options = [
+    { name: 'rock', label: 'Rock', icon: FaHandRock },
+    { name: 'paper', label: 'Paper', icon: FaHandPaper },
+    { name: 'scissors', label: 'Scissors', icon: FaHandScissors }
+  ]
+
+  /* State to store the player's option, initialized as null */
+  const [playerOption, setPlayerOption] = useState<(typeof options)[number] | null>(null)
+  const PlayerIcon = playerOption?.icon
+
+  /* State to store the computer's option, initialized as null */
+  const [computerOption, setComputerOption] = useState<(typeof options)[number] | null>(null)
+  const ComputerIcon = computerOption?.icon
+
+  /* Function to handle the player's and computer option selection */
+  function handlePlayerOption(option: (typeof options)[number]) {
+    const randomId = Math.floor(Math.random() * options.length)
+    const randomComputerOption = options[randomId]
+    setPlayerOption(option)
+    setComputerOption(randomComputerOption)
+  }
+
+  /* Function to determine the result status of the game based on the player's and computer's options */
+  function getResultStatus() {
+    if (!playerOption || !computerOption) {
+      return 'idle'
+    }
+
+    if (playerOption.name === computerOption.name) {
+      return 'draw'
+    }
+
+    if (
+      (playerOption.name === 'rock' && computerOption.name === 'scissors') ||
+      (playerOption.name === 'paper' && computerOption.name === 'rock') ||
+      (playerOption.name === 'scissors' && computerOption.name === 'paper')
+    ) {
+      return 'win'
+    }
+    return 'lose'
+  }
+  /* Function to generate a message based on the player's and computer's options and the result of the game */
+  function getGameMessage() {
+    if (!playerOption || !computerOption) {
+      return 'Start the game!'
+    }
+
+    if (playerOption.name === computerOption.name) {
+      return `It's a draw! You both chose ${playerOption.label}.`
+    }
+
+    if (playerOption.name === 'rock' && computerOption.name === 'scissors') {
+      return 'Congratulations, you won! Rock beats scissors!'
+    }
+
+    if (playerOption.name === 'paper' && computerOption.name === 'rock') {
+      return 'Congratulations, you won! Paper beats rock!'
+    }
+
+    if (playerOption.name === 'scissors' && computerOption.name === 'paper') {
+      return 'Congratulations, you won! Scissors beat paper!'
+    }
+
+    if (playerOption.name === 'rock' && computerOption.name === 'paper') {
+      return 'Sorry, the computer won! Paper beats rock!'
+    }
+
+    if (playerOption.name === 'paper' && computerOption.name === 'scissors') {
+      return 'Sorry, the computer won! Scissors beat paper!'
+    }
+
+    return 'Sorry, the computer won! Rock beats scissors!'
+  }
+
+
+  const resultStatus = getResultStatus()
+
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <main className="game-rps">
+        <h1>Homework Rock-Paper-Scissors-React-Emanuel</h1>
+        <p className="option-message"> Choose your option:</p>
 
-      <div className="ticks"></div>
+        <div className="options">
+          {options.map((option) => {
+            const Icon = option.icon
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+            return (
+              <button key={option.name} type="button" className="option-button" onClick={() => {
+                handlePlayerOption(option)
+              }}>
+                <Icon />
+                <span>{option.label}</span>
+              </button>
+            )
+          })}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <section className={`result-panel result-panel-${resultStatus}`}>
+          <p>Your choice: {playerOption?.label || 'Not choose yet'} {PlayerIcon && <PlayerIcon />}</p>
+          <p>Computer's choice: {computerOption?.label || 'Not choose yet'} {ComputerIcon && <ComputerIcon />}</p>
+          <p className="result-message">Message: {getGameMessage()}</p>
+        </section>
+      </main>
     </>
   )
 }
